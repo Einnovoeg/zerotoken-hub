@@ -1,1 +1,1 @@
-    '    "messages": [{ "role": "user", "content": "Say hello" }],',
+curl -N ${base}/chat/completions ${cont}
