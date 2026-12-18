@@ -23,12 +23,58 @@ import { cancelAskIfRunning, selectAvailableAskModels, sendAsk } from "./askonce
 /* ========================================================================== */
 
 function renderApiSnippets() {
-  const base = `${location.origin}/v1`;
+  const origin = location.origin;
+  const base = `${origin}/v1`;
   $("#api-base").textContent = base;
-  $("#snippet-curl").textContent = "curl " + base + "/chat/completions";
-  $("#snippet-stream").textContent = "curl -N " + base + "/chat/completions";
-  $("#snippet-askonce").textContent = "curl -N " + location.origin + "/api/askonce";
-  $("#snippet-python").textContent = "placeholder";
+
+  const cont = "\\";
+  const jsonHeader = '  -H "Content-Type: application/json"';
+  const authHeader = state.config?.tokenRequired
+    ? `\n  -H "Authorization: Bearer YOUR_GATEWAY_TOKEN" ${cont}`
+    : "";
+  const model =
+    state.status?.providers.find((provider) => provider.id === "demo")?.models[0]?.id ?? "auto";
+
+  $("#snippet-curl").textContent = [
+    `curl ${base}/chat/completions ${cont}`,
+    `${jsonHeader} ${cont}${authHeader}`,
+    "  -d '{",
+    '    "model": "auto",',
+    '    "messages": [{ "role": "user", "content": "Hello!" }]',
+    "  }'",
+  ].join("\n");
+
+  $("#snippet-stream").textContent = [
+    `curl --no-buffer ${base}/chat/completions ${cont}`,
+    `${jsonHeader} ${cont}${authHeader}`,
+    "  -d '{",
+    `    "model": "${model}",`,
+    '    "messages": [{ "role": "user", "content": "Say hello" }],',
+    '    "stream": true',
+    "  }'",
+  ].join("\n");
+
+  $("#snippet-askonce").textContent = [
+    `curl --no-buffer ${origin}/api/askonce ${cont}`,
+    `${jsonHeader} ${cont}${authHeader}`,
+    "  -d '{",
+    '    "prompt": "What is 2 + 2?",',
+    '    "models": ["demo/demo-chat", "playground-web/playground-chat"],',
+    '    "stream": true',
+    "  }'",
+  ].join("\n");
+
+  $("#snippet-python").textContent = `from openai import OpenAI
+
+client = OpenAI(
+    base_url="${base}",
+    api_key="${state.config?.tokenRequired ? "YOUR_GATEWAY_TOKEN" : "zerotoken"}",
+)
+reply = client.chat.completions.create(
+    model="auto",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(reply.choices[0].message.content)`;
   updateTokenNote();
 }
 
