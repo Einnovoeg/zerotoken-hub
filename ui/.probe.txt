@@ -1,11 +1,2 @@
-  const cont = "\\";
-  const jsonHeader = '  -H "Content-Type: application/json"';
-  const authHeader = "";
-  $("#snippet-curl").textContent = [
-    `curl ${base}/chat/completions ${cont}`,
-    `${jsonHeader} ${cont}${authHeader}`,
-    "  -d '{",
-    '    "model": "auto",',
-    '    "messages": [{ "role": "user", "content": "Hello!" }]',
-    "  }'",
-  ].join("\n");
+  const model =
+    state.status?.providers.find((provider) => provider.id === "demo")?.models[0]?.id ?? "auto";
