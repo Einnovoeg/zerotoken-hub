@@ -75,7 +75,7 @@ signed in to into one local, OpenAI-compatible API and multi-model chat UI.
   `ZEROTOKEN_CONFIG`.
 - **Documentation**: `README.md`, `docs/ADAPTERS.md`, `docs/API.md`,
   `THIRD_PARTY_NOTICES.md`, `CHANGELOG.md`.
-- **Application icon**: 512×512 app icon in `assets/icon.jpg` and a scalable vector version (the full rounded-square mark) in `assets/icon.svg` used by the UI favicon and header.
+- **Application icon**: 160×160 app icon in `assets/icon.jpg` and a scalable vector version (the full rounded-square mark) in `assets/icon.svg` used by the UI favicon and header.
 
 ### Verified in this release
 
