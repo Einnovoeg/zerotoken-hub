@@ -1,0 +1,448 @@
+/* ==========================================================================
+   ZeroToken Hub — panel styles (Providers, API), toast, dialog and responsive
+   Loaded after style.css and tabs.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Providers tab
+   -------------------------------------------------------------------------- */
+
+.howto-card {
+  margin-bottom: 16px;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.steps li {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: rgba(7, 12, 26, 0.45);
+}
+
+.steps strong {
+  display: block;
+  font-size: 13.5px;
+  margin-bottom: 3px;
+}
+
+.step-n {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: linear-gradient(135deg, var(--accent), #8be6ff);
+}
+
+.cmd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 6px 6px 10px;
+  border-radius: 9px;
+  background: #060a15;
+  border: 1px solid var(--line);
+}
+
+.cmd code {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  font-size: 12.5px;
+}
+
+.providers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.provider-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 17px;
+}
+
+.provider-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.provider-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--text);
+  background: linear-gradient(135deg, rgba(111, 141, 255, 0.35), rgba(61, 219, 184, 0.25));
+  border: 1px solid var(--line-strong);
+}
+
+.provider-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.provider-title h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.provider-vendor {
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.status-pill {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: help;
+}
+
+.status-pill.st-ready,
+.status-pill.st-logged-in {
+  color: var(--ok);
+  border-color: rgba(89, 217, 154, 0.4);
+  background: rgba(89, 217, 154, 0.08);
+}
+
+.status-pill.st-maybe {
+  color: var(--warn);
+  border-color: rgba(255, 197, 110, 0.4);
+  background: rgba(255, 197, 110, 0.08);
+}
+
+.status-pill.st-logged-out,
+.status-pill.st-offline {
+  color: var(--faint);
+  border-color: var(--line);
+}
+
+.provider-desc {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.provider-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: rgba(126, 156, 255, 0.08);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge.experimental {
+  color: var(--warn);
+  border-color: rgba(255, 197, 110, 0.3);
+  background: rgba(255, 197, 110, 0.06);
+}
+
+.provider-models {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.model-pill {
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: rgba(7, 12, 26, 0.6);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.provider-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   API tab
+   -------------------------------------------------------------------------- */
+
+.api-card {
+  margin-bottom: 16px;
+}
+
+.kv {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: rgba(7, 12, 26, 0.5);
+}
+
+.kv-key {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  width: 82px;
+}
+
+.kv code {
+  color: var(--accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+
+.endpoints {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.endpoint {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.endpoint code {
+  color: var(--text);
+}
+
+.method {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  min-width: 44px;
+  text-align: center;
+}
+
+.method.get {
+  color: var(--accent);
+  background: rgba(61, 219, 184, 0.12);
+  border: 1px solid rgba(61, 219, 184, 0.3);
+}
+
+.method.post {
+  color: var(--accent-2);
+  background: rgba(111, 141, 255, 0.14);
+  border: 1px solid rgba(111, 141, 255, 0.34);
+}
+
+.snippets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.snippet-card {
+  padding: 16px;
+  min-width: 0;
+}
+
+.snippet-card .section-head {
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.snippet-card pre {
+  margin: 0;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: #060a15;
+  border: 1px solid var(--line);
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.snippet-card pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #d7e2ff;
+  font-size: inherit;
+  white-space: pre;
+}
+
+/* --------------------------------------------------------------------------
+   Toast, dialog, responsive, motion preferences
+   -------------------------------------------------------------------------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%) translateY(14px);
+  max-width: min(520px, calc(100% - 32px));
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: #0c1428;
+  color: var(--text);
+  font-size: 13px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+  z-index: 100;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast.error {
+  border-color: rgba(255, 125, 144, 0.5);
+  color: #ffd4da;
+}
+
+.dialog {
+  width: min(440px, calc(100% - 32px));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.dialog::backdrop {
+  background: rgba(3, 6, 14, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+.dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, #172240, #101830);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+}
+
+.dialog .card-title {
+  margin-bottom: 0;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@media (max-width: 920px) {
+  .chat-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .chat-side .hint {
+    min-height: 0;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .snippets-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    padding-top: 16px;
+  }
+
+  .brand h1 {
+    font-size: 18px;
+  }
+
+  .composer,
+  .ask-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .composer-buttons {
+    justify-content: flex-end;
+  }
+
+  .messages {
+    padding: 16px;
+  }
+
+  .results-grid,
+  .providers-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
