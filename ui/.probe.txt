@@ -1,1 +1,2 @@
-curl -N ${base}/chat/completions ${cont}
+  $("#snippet-stream").textContent = [
+  ].join("\n");
