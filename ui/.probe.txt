@@ -1,2 +1,3 @@
   $("#snippet-stream").textContent = [
+    `curl --no-buffer ${base}/chat/completions ${cont}`,
   ].join("\n");
